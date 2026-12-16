@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SORN selling route finder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f9,#0f1722);--card:light-dark(#fff,#172233);--ink:light-dark(#222,#e8edf3);--soft:light-dark(#555,#a9b4c2);--line:light-dark(#d6dee8,#2a3a50);--navy:light-dark(#1f4e8c,#7fb0f0);--pill:light-dark(#e8f0fb,#1d3354);--grey:light-dark(#eceff3,#26313f);--warn:light-dark(#fff6e0,#3a3018);--btn:#1f4e8c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,Arial,sans-serif;overflow-x:clip}
+main{max-width:860px;margin:0 auto;padding:28px 16px 48px}
+h1{font-size:clamp(26px,4vw,34px);line-height:1.1;margin:0 0 6px}
+.lede{color:var(--soft);margin:0 0 22px;max-width:62ch}
+.proto{display:inline-block;font-size:13px;font-weight:700;color:var(--soft);background:var(--grey);border-radius:12px;padding:3px 10px;margin-bottom:12px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<span class="proto">Prototype for the dev team</span>
+<h1>How should I sell my SORN car?</h1>
+<p class="lede">Answer five quick questions and we'll recommend the best way to sell your car, with the reasons and what to do next.</p>
+
+<style>
+.tool{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--navy);padding:24px 22px}
+.bar{height:6px;background:var(--grey);border-radius:3px;overflow:hidden;margin-bottom:8px}
+.bar i{display:block;height:100%;background:var(--navy);transition:width .25s}
+.step{font-size:13px;color:var(--soft);margin-bottom:16px}
+.tool h2{font-size:22px;line-height:1.25;margin:0 0 6px}
+.hint{color:var(--soft);font-size:15px;margin:0 0 16px}
+.opts{display:grid;gap:10px}
+.opt{display:block;width:100%;text-align:left;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:6px;padding:13px 16px;min-height:48px;cursor:pointer}
+.opt:hover{border-color:var(--navy)}
+.opt[aria-pressed=true]{border-color:var(--navy);background:var(--pill);font-weight:600}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #f0a020;outline-offset:2px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.link{background:none;border:0;font:inherit;font-size:15px;color:var(--navy);font-weight:700;cursor:pointer;padding:10px 0;min-height:44px}
+.badge{display:inline-block;font-size:12px;font-weight:700;color:var(--navy);background:var(--pill);border-radius:12px;padding:3px 10px;margin-bottom:10px}
+.badge.g{color:var(--soft);background:var(--grey)}
+.res h3{font-size:24px;line-height:1.2;margin:0 0 10px}
+.res h4{font-size:16px;margin:18px 0 6px}
+.res ul,.res ol{margin:0;padding-left:20px}
+.res li{margin:4px 0}
+.note{background:var(--warn);border-radius:6px;padding:10px 14px;font-size:15px;margin-top:14px}
+.alt{border:1px solid var(--line);border-top:3px solid var(--navy);padding:16px 18px;margin-top:18px}
+.alt h4{margin:0 0 4px}
+.alt p{margin:0;font-size:15px;color:var(--soft)}
+.quote{background:var(--pill);border-radius:6px;padding:18px;margin-top:20px}
+.quote h4{margin:0 0 4px;font-size:18px}
+.quote p{margin:0 0 12px;font-size:15px}
+.qf{display:flex;flex-wrap:wrap;gap:10px}
+.qf input{flex:1 1 150px;font:inherit;font-size:16px;padding:11px 12px;border:1.5px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);min-height:48px;text-transform:uppercase}
+.go{font:inherit;font-weight:700;color:#fff;background:var(--btn);border:0;border-radius:6px;padding:12px 20px;min-height:48px;cursor:pointer}
+.ok{font-size:14px;color:var(--soft);margin-top:8px}
+.sum{font-size:14px;color:var(--soft);margin-top:18px}
+</style>
+<section class="tool" id="tool" aria-live="polite"></section>
+
+<style>
+.dev{margin-top:36px}
+.dev h2{font-size:22px;margin:0 0 8px}
+.dev p{max-width:70ch}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;background:var(--card)}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--grey)}
+td.n{text-align:center;white-space:nowrap}
+.pos{color:light-dark(#1b6e3a,#7fd39c);font-weight:700}.neg{color:light-dark(#b3261e,#f28b82);font-weight:700}
+</style>
+<section class="dev">
+<h2>Notes for developers</h2>
+<p>Each answer adds points to five selling routes. The route with the highest total is recommended and the runner-up is shown as an alternative. Every route has its own reasons, built from the answers, and fixed next steps. All weights live in one <code>Q</code> array, so the content team can tune them without touching the logic.</p>
+<div class="scroll"><table id="wt"></table></div>
+<p><strong>To build for production:</strong> it's plain JavaScript with no dependencies, so it can go in a WordPress Custom HTML block or a small plugin. Wire the quote form to the existing reg and postcode lookup, and pass the recommended route as a parameter. Track <code>quiz_start</code>, <code>question_answered</code>, <code>result_shown</code> (with the route) and <code>quote_submit</code> in GA4. All legal wording (MOT, tax and driving rules) needs checking against gov.uk before launch.</p>
+</section>
+</main>
+
+<script>
+{
+const R={
+ scrap:{t:'Scrap or salvage it',b:'Fastest for non-runners',
+  steps:['Enter your reg and postcode below to compare instant scrap and salvage quotes.','Choose an offer and book a free collection.','Hand over the V5C and keys. Scrap cars get a Certificate of Destruction from an Authorised Treatment Facility.','The buyer tells the DVLA, and your SORN ends automatically.']},
+ taxFirst:{t:'Tax and insure it, then sell',b:'Best price for roadworthy cars',
+  steps:['Insure the car (temporary insurance works if you only need it for the sale).','Tax it online on gov.uk. This cancels the SORN straight away.','List it privately or get dealer offers. Buyers can now test drive it.','When it sells, tell the DVLA online and give the buyer the green new keeper slip.']},
+ online:{t:'Sell to an online car buyer',b:'Quick and simple',
+  steps:['Get a valuation and mention the SORN status and any faults.','Check whether they collect. If not, you can only take it there by trailer or after taxing and insuring it.','Accept the offer and book the inspection.','The buyer handles the paperwork; check you get confirmation from the DVLA.']},
+ dealer:{t:'Sell to a dealer or part exchange',b:'Easy if you are buying again',
+  steps:['Tell the dealer the car is SORN from the start.','Agree who arranges collection or delivery.','Expect a trade price that allows for repairs.','Tell the DVLA the dealer is the new keeper.']},
+ private:{t:'Sell privately',b:'Highest price, slowest',
+  steps:['Write an honest advert that says the car is SORN and can\'t be driven on public roads.','Show buyers the car on private land only. No test drives on public roads.','Take payment by bank transfer and wait for it to clear.','The buyer collects by trailer or flatbed. Tell the DVLA the same day.']}
+};
+const K=Object.keys(R);
+const Q=[
+ {id:'runs',q:'Does the car run?',h:'Can it start and drive under its own power?',o:[
+  ['yes','Yes, it runs and drives',{scrap:-3}],
+  ['no','No, it\'s a non-runner',{scrap:6,private:-1,online:-6,taxFirst:-6,dealer:-3}],
+  ['unsure','Not sure',{scrap:2,online:-2,taxFirst:-2}]]},
+ {id:'mot',q:'Does it have a valid MOT?',h:'You can check for free on gov.uk with the registration.',o:[
+  ['yes','Yes',{taxFirst:3,online:2,dealer:1}],
+  ['no','No, it has expired or failed',{scrap:3,taxFirst:-4,online:-3}],
+  ['unsure','Not sure',{}]]},
+ {id:'damage',q:'Is it damaged?',h:'Think about bodywork and major mechanical faults.',o:[
+  ['none','No, or only minor wear',{scrap:-3,private:2,taxFirst:1,online:1}],
+  ['repair','Yes, but it could be repaired',{scrap:3,private:1,online:-2,taxFirst:-2}],
+  ['major','Yes, badly (accident, flood or fire)',{scrap:6,private:-3,online:-4,taxFirst:-4,dealer:-3}]]},
+ {id:'speed',q:'How quickly do you want to sell?',h:'',o:[
+  ['fast','Within a week',{scrap:3,online:3,dealer:2,private:-3,taxFirst:-1}],
+  ['weeks','In the next few weeks',{dealer:1,online:1,taxFirst:1}],
+  ['price','No rush, I want the best price',{private:4,taxFirst:3,scrap:-1}]]},
+ {id:'move',q:'Can you move the car without driving it?',h:'For example on a trailer or flatbed, or by paying a transport firm.',o:[
+  ['yes','Yes',{online:1,dealer:1}],
+  ['no','No, it needs collecting',{scrap:2,online:-2,dealer:-1}]]}
+];
+const why=(k,a)=>{const w=[];
+ if(k=='scrap'){
+  if(a.runs=='no')w.push('Non-runners are hard to sell any other way, but scrap and salvage buyers take them as they are.');
+  if(a.mot=='no')w.push('Scrap and salvage buyers don\'t need the car to have an MOT.');
+  if(a.damage=='repair')w.push('Salvage buyers may pay more for a damaged car that can be repaired.');
+  if(a.damage=='major')w.push('Badly damaged cars usually get the best return from scrap or salvage.');
+  if(a.move=='no')w.push('Most offer free collection, so you never need to move the car.');
+  if(a.speed=='fast')w.push('Quotes are instant and collection is often within days.');}
+ if(k=='taxFirst'){
+  if(a.mot=='yes')w.push('It has a valid MOT, so you can tax it online today and the SORN ends straight away.');
+  if(a.speed=='price')w.push('Buyers can test drive it and drive it away, which usually lifts the price.');
+  if(a.move=='no')w.push('Once it\'s taxed and insured it can be driven, so you don\'t need transport.');
+  if(a.damage=='none')w.push('It\'s in good condition, so you\'re likely to get back what you spend on tax and insurance.');}
+ if(k=='online'){
+  if(a.runs=='yes'&&a.mot=='yes')w.push('It runs and has an MOT, which most online buyers need.');
+  if(a.speed=='fast')w.push('You can get a valuation in minutes and sell within days.');
+  if(a.move=='no')w.push('Check the buyer collects: some need the car delivered, which you can\'t do by driving it while it\'s SORN.');}
+ if(k=='dealer'){
+  w.push('A dealer can make an offer quickly and deals with most of the paperwork.');
+  if(a.damage=='repair')w.push('Dealers accept cars that need work, though they\'ll price in the repairs.');
+  if(a.move=='no')w.push('Agree who arranges collection before you accept an offer.');}
+ if(k=='private'){
+  if(a.speed=='price')w.push('A private sale usually gets the most money.');
+  if(a.mot=='no')w.push('Project-car buyers will take a car with no MOT if it\'s priced fairly.');
+  if(a.move=='no')w.push('Buyers will need to collect it on a trailer or flatbed.');
+  if(a.speed=='fast')w.push('Bear in mind private sales of SORN cars can take a while.');}
+ if(!w.length)w.push('Based on your answers, this route balances price, speed and effort best.');
+ return w;};
+const el=document.getElementById('tool');let i=0;const a={};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function ask(){const s=Q[i];
+ el.innerHTML=`<div class="bar"><i style="width:${i/Q.length*100}%"></i></div><div class="step">Question ${i+1} of ${Q.length}</div><h2 id="qh">${s.q}</h2>${s.h?`<p class="hint">${s.h}</p>`:''}<div class="opts" role="group" aria-labelledby="qh">${s.o.map(o=>`<button class="opt" data-v="${o[0]}" aria-pressed="${a[s.id]==o[0]}">${o[1]}</button>`).join('')}</div><div class="nav">${i?'<button class="link" id="back">&larr; Back</button>':'<span></span>'}</div>`;
+ el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{a[s.id]=b.dataset.v;i++;i<Q.length?ask():result();});
+ const bk=document.getElementById('back');if(bk)bk.onclick=()=>{i--;ask();};
+ const f=el.querySelector('.opt');if(f&&i)f.focus();}
+function result(){const sc={};K.forEach(k=>sc[k]=0);
+ Q.forEach(s=>{const o=s.o.find(o=>o[0]==a[s.id]);for(const k in o[2])sc[k]+=o[2][k];});
+ const rank=K.slice().sort((x,y)=>sc[y]-sc[x]);const top=rank[0],alt=rank[1],r=R[top];
+ const unsure=[a.mot=='unsure'?'Check the MOT status free on gov.uk before you choose: it changes which routes are open to you.':'',a.runs=='unsure'?'If you\'re not sure it runs, treat it as a non-runner when you describe it to buyers.':''].filter(Boolean);
+ const qa=top=='scrap'?['Get your free scrap and salvage quotes','Compare instant offers from buyers that collect for free.']:['Want a guaranteed price too?','Compare instant scrap and salvage offers to see what your car is worth as it is.'];
+ el.innerHTML=`<div class="bar"><i style="width:100%"></i></div><div class="res"><span class="badge">Recommended for you</span><h3>${r.t}</h3><span class="badge g">${r.b}</span>
+ <h4>Why this route</h4><ul>${why(top,a).map(x=>`<li>${x}</li>`).join('')}</ul>
+ <h4>What to do next</h4><ol>${r.steps.map(x=>`<li>${x}</li>`).join('')}</ol>
+ ${unsure.map(x=>`<div class="note">${x}</div>`).join('')}
+ <div class="alt"><h4>Also worth considering: ${R[alt].t}</h4><p>${why(alt,a)[0]}</p></div>
+ <form class="quote" id="qf"><h4>${qa[0]}</h4><p>${qa[1]}</p><div class="qf"><input id="reg" aria-label="Registration" placeholder="Reg" maxlength="8" required><input id="pc" aria-label="Postcode" placeholder="Postcode" maxlength="8" required><button class="go">Get prices</button></div><div class="ok" id="ok"></div></form>
+ <button class="link" id="again">Change my answers</button>
+ <div class="sum">Your answers: ${Q.map(s=>s.o.find(o=>o[0]==a[s.id])[1]).join(' · ')}</div></div>`;
+ document.getElementById('qf').onsubmit=e=>{e.preventDefault();document.getElementById('ok').textContent='Prototype: this would open the quote results for '+esc(document.getElementById('reg').value.toUpperCase())+' with route = '+top+'.';};
+ document.getElementById('again').onclick=()=>{i=0;ask();};
+ el.querySelector('h3').setAttribute('tabindex','-1');el.querySelector('h3').focus();}
+ask();
+const lab={scrap:'Scrap / salvage',taxFirst:'Tax first',online:'Online buyer',dealer:'Dealer',private:'Private'};
+document.getElementById('wt').innerHTML=`<tr><th>Answer</th>${K.map(k=>`<th>${lab[k]}</th>`).join('')}</tr>`+Q.map(s=>s.o.map(o=>`<tr><td>${s.q} <strong>${o[1]}</strong></td>${K.map(k=>{const v=o[2][k]||0;return `<td class="n ${v>0?'pos':v<0?'neg':''}">${v>0?'+'+v:v||''}</td>`}).join('')}</tr>`).join('')).join('');
+}
+</script>
+</body>
+</html>
